@@ -59,7 +59,7 @@ Every script can also be executed standalone (e.g., `./install_steam.sh`).
 
 | Script | Description |
 | --- | --- |
-| `install_rocm.sh` | Patches `amdgpu-install` for KDE neon, installs ROCm/HIP targeting AMD RX 7600 (`gfx1102`), and configures `/etc/profile.d/rocm.sh`. Run manually with `sudo bash install_rocm.sh` (requires `amdgpu-install` installed first). |
+| `install_rocm.sh` | Downloads and installs the latest `amdgpu-install` `.deb` from AMD's repo, patches it for KDE neon, installs ROCm/HIP targeting AMD RX 7600 (`gfx1102`), and configures `/etc/profile.d/rocm.sh`. Run manually with `sudo ./install_rocm.sh`. |
 
 ## Post-Install
 
