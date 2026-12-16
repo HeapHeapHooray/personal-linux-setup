@@ -31,7 +31,7 @@ cd personal-linux-setup
 4. **Shell tweaks (`~/.bashrc`):** sets `alias rm=trash-put` and ensures `~/.local/bin` is on `PATH`
 5. **Python tooling:** installs [Astral `uv`](https://docs.astral.sh/uv/) along with `konsave` and `mozapp`
 6. **Minecraft setup:** runs `setup_minecraft.sh`
-7. **Desktop customization:** applies the ShadowCandii KDE Plasma profile and installs wallpapers
+7. **Desktop customization:** applies the ShadowCandii KDE Plasma profile, installs wallpapers, and deploys personal dotfiles
 8. **System backups:** installs and configures Timeshift headlessly (Daily 5 + Weekly 3) and creates the initial checkpoint
 
 ## Included Scripts
@@ -51,10 +51,12 @@ Every script can also be executed standalone (e.g., `./install_steam.sh`).
 | `install_krita.sh` | Installs [Krita](https://krita.org/) via APT. |
 | `install_steam.sh` | Enables `i386` multiarch, installs Valve's official `.deb` (`steam-launcher`), and installs `steam-libs-amd64` / `steam-libs-i386`. |
 | `install_qbittorrent.sh` | Installs [qBittorrent](https://www.qbittorrent.org/) from the official stable PPA (`ppa:qbittorrent-team/qbittorrent-stable`). |
+| `install_mpv.sh` | Installs [MPV](https://mpv.io/) via APT and sets it as the default player for common video formats. |
 | `install_eternal_summer.sh` | Downloads and runs [eternal_summer](https://github.com/HeapHeapHooray/eternal_summer). |
 | `setup_minecraft.sh` | Configures Minecraft via [PersonalMinecraftSetup](https://github.com/HeapHeapHooray/PersonalMinecraftSetup). |
 | `install_shadowcandii.sh` | Imports and applies the [ShadowCandii](https://github.com/HeapHeapHooray/ShadowCandii) KDE Plasma rice via Konsave. |
 | `install_wallpapers.sh` | Installs [DailyDriverWallpapers](https://github.com/HeapHeapHooray/DailyDriverWallpapers). |
+| `setup_dotfiles.sh` | Fetches and installs personal dotfiles (`--no-backup`) from [personal-dotfiles](https://github.com/HeapHeapHooray/personal-dotfiles). |
 | `install_timeshift.sh` | Installs Timeshift via APT, configures it headlessly (auto-detecting BTRFS vs RSYNC, Daily keep 5 + Weekly keep 3, cron job enabled), and creates the initial checkpoint. |
 
 ### Optional / Hardware-Specific Scripts

@@ -66,6 +66,7 @@ run_installer "install_agy.sh"
 run_installer "install_krita.sh"
 run_installer "install_steam.sh"
 run_installer "install_qbittorrent.sh"
+run_installer "install_mpv.sh"
 run_installer "install_eternal_summer.sh"
 
 # Step 3: Install favorite terminal utilities via APT
@@ -114,6 +115,7 @@ echo ""
 echo "==> [8/9] Setting up customization..."
 run_installer "install_shadowcandii.sh"
 run_installer "install_wallpapers.sh"
+run_installer "setup_dotfiles.sh"
 
 echo ""
 echo "==> [9/9] Setting up Timeshift and creating initial checkpoint..."
