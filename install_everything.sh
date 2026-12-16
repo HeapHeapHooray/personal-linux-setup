@@ -49,6 +49,7 @@ run_installer "install_portablemc.sh"
 run_installer "install_minecraft_mod_manager.sh"
 run_installer "install_mimo.sh"
 run_installer "install_eternal_summer.sh"
+run_installer "install_agy.sh"
 
 # Step 3: Install favorite terminal utilities via APT
 echo ""
