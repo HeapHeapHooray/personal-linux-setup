@@ -139,7 +139,7 @@ sudo systemctl enable --now cron 2>/dev/null || true
 
 if [[ "$SKIP_SNAPSHOT" == false ]]; then
     echo "==> Creating initial Timeshift checkpoint ('$SNAPSHOT_COMMENT')..."
-    sudo timeshift --create --comments "$SNAPSHOT_COMMENT" --tags O --yes --scripted
+    sudo timeshift --create --comments "$SNAPSHOT_COMMENT" --yes --scripted
     echo "==> Current snapshots:"
     sudo timeshift --list
 else
