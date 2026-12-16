@@ -44,7 +44,7 @@ sudo apt install -y curl wget tar unzip git
 echo ""
 echo "==> [2/8] Running standalone application installers..."
 run_installer "install_google_chrome.sh"
-run_installer "install_quickemu.sh"
+# run_installer "install_quickemu.sh"
 run_installer "install_portablemc.sh"
 run_installer "install_minecraft_mod_manager.sh"
 run_installer "install_mimo.sh"
