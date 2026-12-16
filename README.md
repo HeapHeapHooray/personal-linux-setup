@@ -65,4 +65,4 @@ Every script can also be executed standalone (e.g., `./install_steam.sh`).
 
 ## Post-Install
 
-Log out and log back in (or reboot) after running `install_everything.sh` so all KDE Plasma theme/layout changes (`ShadowCandii`) and `~/.bashrc` updates take full effect.
+When `install_everything.sh` finishes, it automatically logs out of the KDE Plasma session after a 5-second countdown so all KDE Plasma theme/layout changes (`ShadowCandii` via Konsave) and `~/.bashrc` updates take effect when you log back in. Pass `--no-logout` to skip the automatic logout.

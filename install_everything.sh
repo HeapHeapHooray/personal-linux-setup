@@ -7,6 +7,20 @@
 
 set -euo pipefail
 
+AUTO_LOGOUT=true
+for arg in "$@"; do
+    case "$arg" in
+        --no-logout)
+            AUTO_LOGOUT=false
+            ;;
+        *)
+            echo "Unknown option: $arg" >&2
+            echo "Usage: $(basename "${0:-install_everything.sh}") [--no-logout]" >&2
+            exit 1
+            ;;
+    esac
+done
+
 # Determine repository base and local script directory if executed from a cloned repository
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd || echo "")"
 REMOTE_REPO_BASE="https://raw.githubusercontent.com/HeapHeapHooray/personal-linux-setup/refs/heads/main"
@@ -109,3 +123,20 @@ echo ""
 echo "=================================================="
 echo "==> All installations and configurations completed!"
 echo "=================================================="
+
+if [[ "$AUTO_LOGOUT" == true ]]; then
+    echo ""
+    echo "==> Logging out of the session in 5 seconds so Konsave theme changes take effect..."
+    echo "    (Press Ctrl+C to cancel)"
+    sleep 5
+
+    if command -v qdbus6 >/dev/null 2>&1 && qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logout >/dev/null 2>&1; then
+        :
+    elif command -v qdbus >/dev/null 2>&1 && qdbus org.kde.ksmserver /KSMServer logout 0 0 0 >/dev/null 2>&1; then
+        :
+    elif [[ -n "${XDG_SESSION_ID:-}" ]] && command -v loginctl >/dev/null 2>&1; then
+        loginctl terminate-session "$XDG_SESSION_ID"
+    else
+        echo "Warning: Could not trigger automatic logout. Please log out and log back in manually." >&2
+    fi
+fi
