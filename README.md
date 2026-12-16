@@ -32,6 +32,7 @@ cd personal-linux-setup
 5. **Python tooling:** installs [Astral `uv`](https://docs.astral.sh/uv/) along with `konsave` and `mozapp`
 6. **Minecraft setup:** runs `setup_minecraft.sh`
 7. **Desktop customization:** applies the ShadowCandii KDE Plasma profile and installs wallpapers
+8. **System backups:** installs and configures Timeshift headlessly (Daily 5 + Weekly 3) and creates the initial checkpoint
 
 ## Included Scripts
 
@@ -54,6 +55,7 @@ Every script can also be executed standalone (e.g., `./install_steam.sh`).
 | `setup_minecraft.sh` | Configures Minecraft via [PersonalMinecraftSetup](https://github.com/HeapHeapHooray/PersonalMinecraftSetup). |
 | `install_shadowcandii.sh` | Imports and applies the [ShadowCandii](https://github.com/HeapHeapHooray/ShadowCandii) KDE Plasma rice via Konsave. |
 | `install_wallpapers.sh` | Installs [DailyDriverWallpapers](https://github.com/HeapHeapHooray/DailyDriverWallpapers). |
+| `install_timeshift.sh` | Installs Timeshift via APT, configures it headlessly (auto-detecting BTRFS vs RSYNC, Daily keep 5 + Weekly keep 3, cron job enabled), and creates the initial checkpoint. |
 
 ### Optional / Hardware-Specific Scripts
 

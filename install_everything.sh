@@ -36,13 +36,13 @@ echo "=================================================="
 
 # Step 1: Update package list and install core prerequisites
 echo ""
-echo "==> [1/8] Updating APT repositories and installing prerequisites..."
+echo "==> [1/9] Updating APT repositories and installing prerequisites..."
 sudo apt update
 sudo apt install -y curl wget tar unzip git
 
 # Step 2: Run modular application installers
 echo ""
-echo "==> [2/8] Running standalone application installers..."
+echo "==> [2/9] Running standalone application installers..."
 run_installer "install_google_chrome.sh"
 # run_installer "install_quickemu.sh"
 run_installer "install_portablemc.sh"
@@ -56,12 +56,12 @@ run_installer "install_eternal_summer.sh"
 
 # Step 3: Install favorite terminal utilities via APT
 echo ""
-echo "==> [3/8] Installing favorite CLI packages..."
+echo "==> [3/9] Installing favorite CLI packages..."
 sudo apt install -y neofetch ncdu htop btop trash-cli
 
 # Step 4: Configure safe file deletion alias
 echo ""
-echo "==> [4/8] Configuring trash-cli alias..."
+echo "==> [4/9] Configuring trash-cli alias..."
 if ! grep -q 'alias rm=' ~/.bashrc 2>/dev/null; then
     echo "alias rm=trash-put" >> ~/.bashrc
     echo "--> Added 'alias rm=trash-put' to ~/.bashrc"
@@ -78,7 +78,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Step 6: Install uv and Python tools
 echo ""
-echo "==> [5/8] Setting up uv (Python package installer)..."
+echo "==> [5/9] Setting up uv (Python package installer)..."
 if ! command -v uv >/dev/null 2>&1; then
     echo "--> Installing uv via official Astral installer..."
     curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -88,18 +88,22 @@ else
 fi
 
 echo ""
-echo "==> [6/8] Installing Python CLI tools via uv..."
+echo "==> [6/9] Installing Python CLI tools via uv..."
 uv tool install konsave
 uv tool install mozapp
 
 echo ""
-echo "==> [7/8] Setting up Minecraft..."
+echo "==> [7/9] Setting up Minecraft..."
 run_installer "setup_minecraft.sh"
 
 echo ""
-echo "==> [8/8] Setting up customization..."
+echo "==> [8/9] Setting up customization..."
 run_installer "install_shadowcandii.sh"
 run_installer "install_wallpapers.sh"
+
+echo ""
+echo "==> [9/9] Setting up Timeshift and creating initial checkpoint..."
+run_installer "install_timeshift.sh"
 
 echo ""
 echo "=================================================="
