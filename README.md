@@ -21,7 +21,7 @@ cd personal-linux-setup
 ./install_everything.sh
 ```
 
-`install_everything.sh` automatically uses local scripts when run from a cloned repository, or fetches them from GitHub when piped directly to `bash`.
+`install_everything.sh` automatically uses local scripts when run from a cloned repository, or fetches them from GitHub when piped directly to `bash`. Failing installer scripts are automatically retried up to `3` times (5 seconds apart) before aborting; customize with `-r, --retries <N>` / `--retry-delay <SECS>` (or `MAX_RETRIES` / `RETRY_DELAY` environment variables).
 
 ## What `install_everything.sh` Does
 

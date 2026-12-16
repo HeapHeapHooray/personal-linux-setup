@@ -8,40 +8,134 @@
 set -euo pipefail
 
 AUTO_LOGOUT=true
-for arg in "$@"; do
-    case "$arg" in
+MAX_RETRIES="${MAX_RETRIES:-3}"
+RETRY_DELAY="${RETRY_DELAY:-5}"
+
+print_usage() {
+    cat <<EOF
+Usage: $(basename "${0:-install_everything.sh}") [OPTIONS]
+
+Complete setup script for personal Linux environment.
+
+Options:
+  -r, --retries <N>          Number of times to rerun a failing installer script (default: 3)
+      --retry-delay <SECS>   Seconds to wait between retries (default: 5)
+      --no-logout            Skip automatic logout when installation finishes
+  -h, --help                 Show this help message
+
+Environment variables:
+  MAX_RETRIES                Same as --retries (overridden by CLI flag)
+  RETRY_DELAY                Same as --retry-delay (overridden by CLI flag)
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
         --no-logout)
             AUTO_LOGOUT=false
+            shift
+            ;;
+        -r|--retries)
+            if [[ -z "${2:-}" ]]; then
+                echo "Error: $1 requires a non-negative integer." >&2
+                exit 1
+            fi
+            MAX_RETRIES="$2"
+            shift 2
+            ;;
+        --retries=*)
+            MAX_RETRIES="${1#*=}"
+            shift
+            ;;
+        --retry-delay)
+            if [[ -z "${2:-}" ]]; then
+                echo "Error: $1 requires a non-negative integer." >&2
+                exit 1
+            fi
+            RETRY_DELAY="$2"
+            shift 2
+            ;;
+        --retry-delay=*)
+            RETRY_DELAY="${1#*=}"
+            shift
+            ;;
+        -h|--help)
+            print_usage
+            exit 0
             ;;
         *)
-            echo "Unknown option: $arg" >&2
-            echo "Usage: $(basename "${0:-install_everything.sh}") [--no-logout]" >&2
+            echo "Unknown option: $1" >&2
+            print_usage >&2
             exit 1
             ;;
     esac
 done
 
+if ! [[ "$MAX_RETRIES" =~ ^[0-9]+$ ]]; then
+    echo "Error: MAX_RETRIES/--retries must be a non-negative integer (got '$MAX_RETRIES')." >&2
+    exit 1
+fi
+
+if ! [[ "$RETRY_DELAY" =~ ^[0-9]+$ ]]; then
+    echo "Error: RETRY_DELAY/--retry-delay must be a non-negative integer (got '$RETRY_DELAY')." >&2
+    exit 1
+fi
+
 # Determine repository base and local script directory if executed from a cloned repository
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd || echo "")"
+SCRIPT_DIR=""
+if [[ -n "${BASH_SOURCE[0]:-}" ]]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd || echo "")"
+fi
 REMOTE_REPO_BASE="https://raw.githubusercontent.com/HeapHeapHooray/personal-linux-setup/refs/heads/main"
 
 run_installer() {
     local script_name="$1"
     local local_script="${SCRIPT_DIR:+$SCRIPT_DIR/$script_name}"
     local remote_url="$REMOTE_REPO_BASE/$script_name"
+    local attempt=0
+    local max_attempts=$((MAX_RETRIES + 1))
+    local exit_code=0
 
-    echo ""
-    echo "=================================================="
-    echo "==> Running $script_name..."
-    echo "=================================================="
+    while true; do
+        attempt=$((attempt + 1))
 
-    if [[ -n "${local_script:-}" && -f "$local_script" ]]; then
-        echo "--> Found local script, executing $local_script..."
-        bash "$local_script"
-    else
-        echo "--> Downloading and executing from remote repository..."
-        curl -sSL "$remote_url" | bash -s
-    fi
+        echo ""
+        echo "=================================================="
+        if (( attempt == 1 )); then
+            echo "==> Running $script_name..."
+        else
+            echo "==> Retrying $script_name (retry $((attempt - 1))/$MAX_RETRIES)..."
+        fi
+        echo "=================================================="
+
+        exit_code=0
+        if [[ -n "${local_script:-}" && -f "$local_script" ]]; then
+            echo "--> Found local script, executing $local_script..."
+            bash "$local_script" || exit_code=$?
+        else
+            echo "--> Downloading and executing from remote repository..."
+            curl -fsSL "$remote_url" | bash -s || exit_code=$?
+        fi
+
+        if (( exit_code == 0 )); then
+            return 0
+        fi
+
+        if (( exit_code == 130 )); then
+            echo "Interrupted while running $script_name." >&2
+            return "$exit_code"
+        fi
+
+        if (( attempt >= max_attempts )); then
+            echo "Error: $script_name failed after $attempt attempt(s) ($MAX_RETRIES retry/retries, exit code: $exit_code)." >&2
+            return "$exit_code"
+        fi
+
+        echo "Warning: $script_name failed with exit code $exit_code. Retrying in ${RETRY_DELAY}s (retry $attempt/$MAX_RETRIES)..." >&2
+        if (( RETRY_DELAY > 0 )); then
+            sleep "$RETRY_DELAY"
+        fi
+    done
 }
 
 echo "=================================================="
