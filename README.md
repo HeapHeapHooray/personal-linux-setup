@@ -52,6 +52,7 @@ Every script can also be executed standalone (e.g., `./install_steam.sh`).
 | `install_steam.sh` | Enables `i386` multiarch, installs Valve's official `.deb` (`steam-launcher`), and installs `steam-libs-amd64` / `steam-libs-i386`. |
 | `install_qbittorrent.sh` | Installs [qBittorrent](https://www.qbittorrent.org/) from the official stable PPA (`ppa:qbittorrent-team/qbittorrent-stable`). |
 | `install_mpv.sh` | Installs [MPV](https://mpv.io/) via APT and sets it as the default player for common video formats. |
+| `install_playstream.sh` | Installs [playstream](https://github.com/HeapHeapHooray/playstream). |
 | `install_eternal_summer.sh` | Downloads and runs [eternal_summer](https://github.com/HeapHeapHooray/eternal_summer). |
 | `setup_minecraft.sh` | Configures Minecraft via [PersonalMinecraftSetup](https://github.com/HeapHeapHooray/PersonalMinecraftSetup). |
 | `install_shadowcandii.sh` | Imports and applies the [ShadowCandii](https://github.com/HeapHeapHooray/ShadowCandii) KDE Plasma rice via Konsave. |

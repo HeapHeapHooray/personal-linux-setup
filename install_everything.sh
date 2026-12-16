@@ -67,6 +67,7 @@ run_installer "install_krita.sh"
 run_installer "install_steam.sh"
 run_installer "install_qbittorrent.sh"
 run_installer "install_mpv.sh"
+run_installer "install_playstream.sh"
 run_installer "install_eternal_summer.sh"
 
 # Step 3: Install favorite terminal utilities via APT
