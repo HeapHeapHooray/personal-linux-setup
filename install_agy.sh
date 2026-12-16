@@ -7,4 +7,6 @@
 
 set -euo pipefail
 
+rm -f "$HOME/.local/bin/agy"
+
 curl -fsSL https://antigravity.google/cli/install.sh | bash -s -- "$@"
