@@ -138,9 +138,46 @@ run_installer() {
     done
 }
 
+ensure_local_bin() {
+    local local_dir="$HOME/.local"
+    local bin_dir="$local_dir/bin"
+    local uid gid
+    uid="$(id -u)"
+    gid="$(id -g)"
+
+    if [[ "$uid" -eq 0 ]]; then
+        mkdir -p "$bin_dir"
+        return 0
+    fi
+
+    if [[ -e "$local_dir" ]] && {
+        [[ ! -r "$local_dir" || ! -w "$local_dir" || ! -x "$local_dir" ]] \
+            || [[ "$(stat -c '%u' "$local_dir" 2>/dev/null || echo "")" != "$uid" ]]
+    }; then
+        echo "--> Fixing ownership and permissions on $local_dir..."
+        sudo chown "${uid}:${gid}" "$local_dir"
+        sudo chmod u+rwx "$local_dir"
+    fi
+
+    if [[ ! -d "$bin_dir" ]]; then
+        mkdir -p "$bin_dir" 2>/dev/null || sudo mkdir -p "$bin_dir"
+    fi
+
+    if [[ ! -r "$bin_dir" || ! -w "$bin_dir" || ! -x "$bin_dir" ]] \
+        || [[ "$(stat -c '%u' "$bin_dir" 2>/dev/null || echo "")" != "$uid" ]] \
+        || [[ -n "$(find "$bin_dir" -maxdepth 1 ! -user "$uid" -print -quit 2>/dev/null || true)" ]]; then
+        echo "--> Fixing ownership and permissions on $bin_dir..."
+        sudo chown -R "${uid}:${gid}" "$bin_dir"
+        sudo chmod u+rwx "$bin_dir"
+    fi
+}
+
 echo "=================================================="
 echo "==> Starting Personal Linux Setup"
 echo "=================================================="
+
+# Ensure ~/.local/bin exists and is owned/writable by the current user before anything else runs
+ensure_local_bin
 
 # Step 1: Update package list and install core prerequisites
 echo ""
